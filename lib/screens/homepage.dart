@@ -3,11 +3,15 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_application_1/models/productmodels.dart';
+import 'package:flutter_application_1/repository/product_matcher.dart';
 import 'package:flutter_application_1/repository/products_repository.dart';
 
 import 'package:flutter_application_1/screens/Add_products.dart';
 import 'package:flutter_application_1/screens/barcode_fetch_list.dart';
 import 'package:flutter_application_1/screens/products_list.dart';
+import 'package:flutter_application_1/screens/speak.dart';
+import 'package:flutter_application_1/utils/phonetic_engine.dart';
+import 'package:flutter_application_1/utils/text_processor.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -101,7 +105,14 @@ class _HomeScreenState extends State<HomeScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
                             IconButton(
-                              onPressed: () {},
+                              onPressed: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => Speak(),
+                                  ),
+                                );
+                              },
                               icon: Icon(
                                 Icons.file_download_outlined,
                                 color: Colors.blueAccent,
@@ -132,26 +143,6 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                             Text('Stock OUT'),
                           ],
-                        ),
-                      ),
-                      Container(
-                        margin: EdgeInsets.only(left: 12),
-                        height: 60,
-                        width: size / 7,
-                        decoration: BoxDecoration(
-                          color: Color.fromRGBO(255, 255, 255, 1),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: IconButton(
-                          onPressed: () {
-                            // Navigator.push(
-                            //   context,
-                            //   MaterialPageRoute(
-                            //     builder: (context) => BarcodeFetchProduct(),
-                            //   ),
-                            // );
-                          },
-                          icon: Icon(Icons.qr_code_scanner),
                         ),
                       ),
                     ],
