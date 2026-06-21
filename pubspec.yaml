@@ -2,7 +2,7 @@ name: flutter_application_1
 description: "A new Flutter project."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
-publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+publish_to: "none" # Remove this line if you wish to publish to pub.dev
 
 # The following defines the version and build number for your application.
 # A version number is three numbers separated by dots, like 1.2.43
@@ -54,7 +54,9 @@ dependencies:
   flutter_launcher_icons: ^0.14.3
   usb_serial: ^0.5.2
   blue_thermal_printer: ^1.2.3
-
+  record: ^6.2.1
+  ffi: ^2.2.0
+  # jni: ^0.7.2
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -71,7 +73,6 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter:
-
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.
@@ -80,6 +81,9 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
     - assets/images/
+    - assets/models/ggml-base.bin
+    - assets/models/ggml-tiny.bin
+    - assets/models/ggml-small.bin
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see
@@ -100,7 +104,7 @@ flutter:
     - family: NotoSansTamil
       fonts:
         - asset: fonts/NotoSansTamil-Regular.ttf
-        
+
     - family: Montserrat
       fonts:
         - asset: fonts/Montserrat-Regular.ttf
